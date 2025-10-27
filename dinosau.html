@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dinosaurio Corriendo</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to bottom, #87CEEB 60%, #654321 40%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+        
+        .dino {
+            width: 200px;
+            height: 200px;
+            background-image: url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/75f5c877-6c4b-4eb1-9025-033f5b17c8d7/dethn4y-0d99c9dc-6b8f-4aa0-83c2-7a1c51f6b000.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzc1ZjVjODc3LTZjNGItNGViMS05MDI1LTAzM2Y1YjE3YzhkN1wvZGV0aG40eS0wZDk5YzlkYy02YjhmLTRhYTAtODNjMi03YTFjNTFmNmIwMDAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.FlT2I1V3Riw2qjnBd7Mv0l3O6Q7v7kfJvJZ8J8q2Y2E');
+            animation: caminar 0.8s steps(6) infinite, mover 3s linear infinite;
+        }
+        
+        @keyframes caminar {
+            from { background-position: 0px; }
+            to { background-position: -1200px; }
+        }
+        
+        @keyframes mover {
+            from { transform: translateX(-100px); }
+            to { transform: translateX(100vw); }
+        }
+    </style>
+</head>
+<body>
+    <div class="dino"></div>
+</body>
+</html>
