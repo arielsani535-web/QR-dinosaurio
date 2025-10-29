@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dinosaurio Animado</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #e0f7fa;
+            margin: 0;
+        }
+        #dino {
+            width: 100px;
+            height: 100px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/3/31/Tyrannosaurus_rex_mounted_skeleton_Chicago.jpg') no-repeat center/contain;
+            position: relative;
+            animation-duration: 2s;
+            animation-iteration-count: infinite;
+        }
+        /* Animación caminar */
+        @keyframes caminar {
+            0%, 100% { left: 0; }
+            50% { left: 50px; }
+        }
+        /* Animación bailar */
+        @keyframes bailar {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-20deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="dino"></div>
+
+    <script>
+        const dino = document.getElementById('dino');
+        let modo = 'caminar'; // inicial
+
+        function cambiarModo() {
+            if (modo === 'caminar') {
+                dino.style.animationName = 'bailar';
+                modo = 'bailar';
+            } else {
+                dino.style.animationName = 'caminar';
+                modo = 'caminar';
+            }
+        }
+        // Empieza con caminar
+        dino.style.animationName = 'caminar';
+
+        // Cambia entre caminar y bailar cada 5 segundos
+        setInterval(cambiarModo, 5000);
+    </script>
+</body>
+</html>
